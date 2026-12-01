@@ -59,6 +59,7 @@ fstools_domtrans(mkinitcpio_t)
 # These don't seem to need transitions, just exec permissions
 loadkeys_domtrans(mkinitcpio_t)
 lvm_domtrans(mkinitcpio_t)
+mount_domtrans(mkinitcpio_t)
 
 optional_policy(`
 	gen_require(`
@@ -137,7 +138,6 @@ require {
 	type modules_conf_t;
 	type modules_dep_t;
 	type modules_object_t;
-	type mount_exec_t;
 	type power_unit_t;
 	type proc_t;
 	type selinux_config_t;
@@ -186,7 +186,6 @@ allow mkinitcpio_t modules_conf_t:dir { getattr open read search };
 allow mkinitcpio_t modules_dep_t:file { getattr ioctl map open read };
 allow mkinitcpio_t modules_object_t:dir { getattr open read search };
 allow mkinitcpio_t modules_object_t:file { getattr map open read };
-allow mkinitcpio_t mount_exec_t:file { execute getattr map open read };
 allow mkinitcpio_t power_unit_t:file { getattr ioctl open read };
 allow mkinitcpio_t proc_t:file { getattr open read };
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
