@@ -1,0 +1,1 @@
+/usr/bin/mkinitcpio		--	gen_context(system_u:object_r:mkinitcpio_exec_t,s0)

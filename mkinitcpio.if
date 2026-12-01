@@ -1,0 +1,151 @@
+
+## <summary>policy for mkinitcpio</summary>
+
+########################################
+## <summary>
+##	Execute mkinitcpio_exec_t in the mkinitcpio domain.
+## </summary>
+## <param name="domain">
+## <summary>
+##	Domain allowed to transition.
+## </summary>
+## </param>
+#
+interface(`mkinitcpio_domtrans',`
+	gen_require(`
+		type mkinitcpio_t, mkinitcpio_exec_t;
+	')
+
+	corecmd_search_bin($1)
+	domtrans_pattern($1, mkinitcpio_exec_t, mkinitcpio_t)
+')
+
+######################################
+## <summary>
+##	Execute mkinitcpio in the caller domain.
+## </summary>
+## <param name="domain">
+##	<summary>
+##	Domain allowed access.
+##	</summary>
+## </param>
+#
+interface(`mkinitcpio_exec',`
+	gen_require(`
+		type mkinitcpio_exec_t;
+	')
+
+	corecmd_search_bin($1)
+	can_exec($1, mkinitcpio_exec_t)
+')
+
+########################################
+## <summary>
+##	Execute mkinitcpio in the mkinitcpio domain, and
+##	allow the specified role the mkinitcpio domain.
+## </summary>
+## <param name="domain">
+##	<summary>
+##	Domain allowed to transition
+##	</summary>
+## </param>
+## <param name="role">
+##	<summary>
+##	The role to be allowed the mkinitcpio domain.
+##	</summary>
+## </param>
+#
+interface(`mkinitcpio_run',`
+	gen_require(`
+		type mkinitcpio_t;
+		attribute_role mkinitcpio_roles;
+	')
+
+	mkinitcpio_domtrans($1)
+	roleattribute $2 mkinitcpio_roles;
+')
+
+########################################
+## <summary>
+##	Role access for mkinitcpio
+## </summary>
+## <param name="role">
+##	<summary>
+##	Role allowed access
+##	</summary>
+## </param>
+## <param name="domain">
+##	<summary>
+##	User domain for the role
+##	</summary>
+## </param>
+#
+interface(`mkinitcpio_role',`
+	gen_require(`
+		type mkinitcpio_t;
+		attribute_role mkinitcpio_roles;
+	')
+
+	roleattribute $1 mkinitcpio_roles;
+
+	mkinitcpio_domtrans($2)
+
+	ps_process_pattern($2, mkinitcpio_t)
+	allow $2 mkinitcpio_t:process { signull signal sigkill };
+')
+
+########################################
+## <summary>
+##	Manage temporary directories created by mkinitcpio in /tmp
+## </summary>
+## <param name="domain">
+##	<summary>
+##	Domain allowed access.
+##	</summary>
+## </param>
+#
+interface(`mkinitcpio_manage_mkinitcpio_tmp_dirs',`
+	gen_require(`
+		type mkinitcpio_tmp_t;
+	')
+
+	manage_dirs_pattern($1, mkinitcpio_tmp_t, mkinitcpio_tmp_t)
+')
+
+########################################
+## <summary>
+##	Manage temporary files created by mkinitcpio in /tmp
+## </summary>
+## <param name="domain">
+##	<summary>
+##	Domain allowed access.
+##	</summary>
+## </param>
+#
+interface(`mkinitcpio_mmap_manage_mkinitcpio_tmp_files',`
+	gen_require(`
+		type mkinitcpio_tmp_t;
+	')
+
+	mmap_manage_files_pattern($1, mkinitcpio_tmp_t, mkinitcpio_tmp_t)
+')
+
+
+########################################
+## <summary>
+##	Create, read, write, and delete symbolic links
+##	created by mkinitcpio in /tmp
+## </summary>
+## <param name="domain">
+##	<summary>
+##	Domain allowed access.
+##	</summary>
+## </param>
+#
+interface(`mkinitcpio_manage_mkinitcpio_tmp_symlinks',`
+	gen_require(`
+		type mkinitcpio_tmp_t;
+	')
+
+	manage_lnk_files_pattern($1, mkinitcpio_tmp_t, mkinitcpio_tmp_t)
+')
