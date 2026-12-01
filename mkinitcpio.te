@@ -109,11 +109,9 @@ allow mkinitcpio_t user_home_t:dir read;
 
 require {
 	class capability { dac_read_search sys_chroot };
-	class chr_file { getattr ioctl read write };
-	class dir { add_name create getattr open read remove_name rmdir search setattr write };
-	class file { append create execute execute_no_trans getattr ioctl link map open read rename setattr unlink write };
-	class filesystem getattr;
-	class lnk_file { create getattr read rename setattr unlink };
+	class dir { getattr open read search };
+	class file { execute execute_no_trans getattr ioctl map open read };
+	class lnk_file { getattr read setattr unlink };
 	class process { getsched setfscreate };
 	class sock_file { getattr read write };
 	class unix_dgram_socket { create getattr read setattr write };
@@ -158,7 +156,6 @@ require {
 	type systemd_unit_t;
 	type systemd_userdbd_runtime_t;
 	type systemd_userdbd_t;
-	type tmpfs_t;
 	type udev_exec_t;
 	type udev_rules_t;
 	type usr_t;
@@ -172,7 +169,7 @@ allow mkinitcpio_t cgroup_t:dir search;
 allow mkinitcpio_t cgroup_t:file { getattr open read };
 allow mkinitcpio_t default_context_t:dir search;
 allow mkinitcpio_t etc_t:file map;
-allow mkinitcpio_t etc_t:lnk_file { create setattr unlink };
+allow mkinitcpio_t etc_t:lnk_file { setattr unlink };
 allow mkinitcpio_t file_context_t:dir search;
 allow mkinitcpio_t file_context_t:file { getattr map open read };
 allow mkinitcpio_t httpd_modules_t:dir getattr;
