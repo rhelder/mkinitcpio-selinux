@@ -84,6 +84,30 @@ optional_policy(`
 ')
 
 require {
+	type mkinitcpio_t;
+	type etc_t;
+	class lnk_file create;
+}
+
+#============= mkinitcpio_t ==============
+
+#!!!! This avc is a constraint violation.  You would need to modify the attributes of either the source or target types to allow this access.
+#Constraint rule: 
+#	constrain lnk_file { create relabelfrom relabelto } ((u1 == u2 -Fail-)  or (t1 == can_change_object_identity -Fail-) ); Constraint DENIED
+
+#	Possible cause is the source user (unconfined_u) and target user (system_u) are different.
+dontaudit mkinitcpio_t etc_t:lnk_file create;
+
+require {
+	type mkinitcpio_t;
+	type user_home_t;
+	class dir read;
+}
+
+#============= mkinitcpio_t ==============
+allow mkinitcpio_t user_home_t:dir read;
+
+require {
 	type lib_t;
 	type syslogd_exec_t;
 	type mkinitcpio_exec_t;
@@ -201,60 +225,3 @@ allow mkinitcpio_t udev_rules_t:file { getattr ioctl open read };
 allow mkinitcpio_t usr_t:dir read;
 allow mkinitcpio_t usr_t:file { getattr open read };
 allow mkinitcpio_t xdg_data_t:dir { getattr search };
-
-require {
-	type mkinitcpio_t;
-	type etc_t;
-	class lnk_file create;
-}
-
-#============= mkinitcpio_t ==============
-
-#!!!! This avc is a constraint violation.  You would need to modify the attributes of either the source or target types to allow this access.
-#Constraint rule: 
-#	constrain lnk_file { create relabelfrom relabelto } ((u1 == u2 -Fail-)  or (t1 == can_change_object_identity -Fail-) ); Constraint DENIED
-
-#	Possible cause is the source user (unconfined_u) and target user (system_u) are different.
-dontaudit mkinitcpio_t etc_t:lnk_file create;
-
-# require {
-# 	type tmp_t;
-# 	type mkinitcpio_t;
-# 	class lnk_file relabelfrom;
-# }
-# 
-# #============= mkinitcpio_t ==============
-# allow mkinitcpio_t tmp_t:lnk_file relabelfrom;
-# 
-# require {
-# 	type etc_t;
-# 	type mkinitcpio_t;
-# 	class lnk_file relabelto;
-# }
-# 
-# #============= mkinitcpio_t ==============
-# allow mkinitcpio_t etc_t:lnk_file relabelto;
-# 
-# require {
-# 	type etc_t;
-# 	type mkinitcpio_t;
-# 	class lnk_file relabelto;
-# }
-# 
-# #============= mkinitcpio_t ==============
-# 
-# #!!!! This avc is a constraint violation.  You would need to modify the attributes of either the source or target types to allow this access.
-# #Constraint rule: 
-# #	constrain lnk_file { create relabelfrom relabelto } ((u1 == u2 -Fail-)  or (t1 == can_change_object_identity -Fail-) ); Constraint DENIED
-# 
-# #	Possible cause is the source user (unconfined_u) and target user (system_u) are different.
-# dontaudit mkinitcpio_t etc_t:lnk_file relabelto;
-
-require {
-	type mkinitcpio_t;
-	type user_home_t;
-	class dir read;
-}
-
-#============= mkinitcpio_t ==============
-allow mkinitcpio_t user_home_t:dir read;
