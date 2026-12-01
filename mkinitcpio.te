@@ -54,6 +54,8 @@ fs_mmap_read_dos_files(mkinitcpio_t)
 userdom_use_user_terminals(mkinitcpio_t)
 userdom_search_user_home_content(mkinitcpio_t)
 
+fstools_domtrans(mkinitcpio_t)
+
 optional_policy(`
 	gen_require(`
 		type unconfined_t;
@@ -109,7 +111,6 @@ require {
 	type modules_dep_t;
 	type modules_conf_t;
 	type default_context_t;
-	type fsadm_exec_t;
 	type modules_object_t;
 	type systemd_passwd_agent_exec_t;
 	type tmpfs_t;
@@ -150,7 +151,6 @@ allow mkinitcpio_t etc_t:file map;
 allow mkinitcpio_t etc_t:lnk_file { create setattr unlink };
 allow mkinitcpio_t file_context_t:dir search;
 allow mkinitcpio_t file_context_t:file { getattr map open read };
-allow mkinitcpio_t fsadm_exec_t:file { execute getattr ioctl map open read };
 allow mkinitcpio_t httpd_modules_t:dir getattr;
 allow mkinitcpio_t init_exec_t:file { execute getattr map open read };
 allow mkinitcpio_t init_runtime_t:dir search;
