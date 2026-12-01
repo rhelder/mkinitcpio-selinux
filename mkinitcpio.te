@@ -61,6 +61,7 @@ loadkeys_domtrans(mkinitcpio_t)
 lvm_domtrans(mkinitcpio_t)
 mount_domtrans(mkinitcpio_t)
 logging_domtrans_syslog(mkinitcpio_t)
+udev_domtrans(mkinitcpio_t)
 
 optional_policy(`
 	gen_require(`
@@ -158,7 +159,6 @@ require {
 	type systemd_unit_t;
 	type systemd_userdbd_runtime_t;
 	type systemd_userdbd_t;
-	type udev_exec_t;
 	type udev_rules_t;
 	type usr_t;
 	type xdg_data_t;
@@ -214,7 +214,6 @@ allow mkinitcpio_t systemd_userdbd_runtime_t:dir { getattr open read search };
 allow mkinitcpio_t systemd_userdbd_runtime_t:lnk_file read;
 allow mkinitcpio_t systemd_userdbd_runtime_t:sock_file { getattr read write };
 allow mkinitcpio_t systemd_userdbd_t:unix_stream_socket connectto;
-allow mkinitcpio_t udev_exec_t:file { execute getattr map open read };
 allow mkinitcpio_t udev_rules_t:dir { getattr search };
 allow mkinitcpio_t udev_rules_t:file { getattr ioctl open read };
 allow mkinitcpio_t usr_t:dir read;
