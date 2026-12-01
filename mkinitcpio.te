@@ -55,6 +55,7 @@ userdom_use_user_terminals(mkinitcpio_t)
 userdom_search_user_home_content(mkinitcpio_t)
 
 fstools_domtrans(mkinitcpio_t)
+loadkeys_domtrans(mkinitcpio_t)
 
 optional_policy(`
 	gen_require(`
@@ -128,7 +129,6 @@ require {
 	type ld_so_t;
 	type ldconfig_exec_t;
 	type lib_t;
-	type loadkeys_exec_t;
 	type lvm_exec_t;
 	type mkinitcpio_exec_t;
 	type mkinitcpio_t;
@@ -179,7 +179,6 @@ allow mkinitcpio_t init_t:unix_stream_socket connectto;
 allow mkinitcpio_t ld_so_t:file execute_no_trans;
 allow mkinitcpio_t ldconfig_exec_t:file { execute execute_no_trans getattr map open read };
 allow mkinitcpio_t lib_t:file execute_no_trans;
-allow mkinitcpio_t loadkeys_exec_t:file { execute getattr map open read };
 allow mkinitcpio_t lvm_exec_t:file { execute getattr map open read };
 allow mkinitcpio_t mkinitcpio_exec_t:file execute_no_trans;
 allow mkinitcpio_t modules_conf_t:dir { getattr open read search };
