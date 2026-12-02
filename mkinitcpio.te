@@ -40,6 +40,9 @@ userdom_use_user_terminals(mkinitcpio_t)
 # Run bash and other commands, and run ldd on included binaries
 corecmd_exec_all_executables(mkinitcpio_t)
 
+libs_exec_ld_so(mkinitcpio_t)
+libs_exec_lib_files(mkinitcpio_t)
+
 # Manage temporary files mkinitcpio creates in /tmp
 files_tmp_filetrans(mkinitcpio_t, mkinitcpio_tmp_t, { dir file lnk_file })
 mkinitcpio_manage_mkinitcpio_tmp_dirs(mkinitcpio_t)
@@ -49,6 +52,17 @@ mkinitcpio_manage_mkinitcpio_tmp_symlinks(mkinitcpio_t)
 # Execute kmod (without transitioning, because kmod_t does not have
 # permissions to manage mkinitcpio's temporary files) to resolve dependencies
 modutils_exec(mkinitcpio_t)
+
+# Additional permissions needed by modprobe
+optional_policy(`
+	gen_require(`
+		type modules_dep_t;
+		type modules_object_t;
+	')
+
+	allow mkinitcpio_t modules_dep_t:file map;
+	allow mkinitcpio_t modules_object_t:file map;
+')
 
 # Give full control over the EFI partition, which, because it must be a FAT
 # filesystem, will be labelled dosfs_t at runtime
@@ -112,10 +126,6 @@ require {
 	type mkinitcpio_t;
 	type init_t;
 	type sysctl_vm_t;
-	type modules_dep_t;
-	type lib_t;
-	type modules_object_t;
-	type ld_so_t;
 	type sysctl_vm_overcommit_t;
 	type sysctl_kernel_t;
 	class file { execute execute_no_trans map open read };
@@ -130,10 +140,6 @@ require {
 
 #============= mkinitcpio_t ==============
 allow mkinitcpio_t init_t:unix_stream_socket connectto;
-allow mkinitcpio_t ld_so_t:file execute_no_trans;
-allow mkinitcpio_t lib_t:file execute_no_trans;
-allow mkinitcpio_t modules_dep_t:file map;
-allow mkinitcpio_t modules_object_t:file map;
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
 allow mkinitcpio_t self:process { getsched setfscreate };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
