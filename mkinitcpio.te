@@ -54,8 +54,8 @@ modutils_exec(mkinitcpio_t)
 # filesystem, will be labelled dosfs_t at runtime
 fs_manage_dos_dirs(mkinitcpio_t)
 fs_manage_dos_files(mkinitcpio_t)
-# FIXME: Is map necessary?
-# fs_mmap_read_dos_files(mkinitcpio_t)
+# Required by systemd-sbsign
+fs_mmap_read_dos_files(mkinitcpio_t)
 
 # 'install' needs this for some reason, probably to give installed file
 # correct context
