@@ -26,6 +26,8 @@ permissive mkinitcpio_tmp_t;
 #
 
 allow mkinitcpio_t self:fifo_file manage_fifo_file_perms;
+allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
+allow mkinitcpio_t self:process { getsched setfscreate };
 
 miscfiles_read_localization(mkinitcpio_t)
 
@@ -129,19 +131,9 @@ require {
 	type systemd_userdbd_t;
 	type systemd_userdbd_runtime_t;
 	type mkinitcpio_t;
-	class file { execute execute_no_trans map open read };
-	class capability { dac_read_search sys_chroot };
-	class process { getsched setfscreate };
-	class unix_dgram_socket { create getattr read setattr write };
-	class sock_file { getattr read write };
-	class unix_stream_socket connectto;
-	class filesystem getattr;
-	class dir search;
 }
 
 #============= mkinitcpio_t ==============
-allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
-allow mkinitcpio_t self:process { getsched setfscreate };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
 allow mkinitcpio_t systemd_userdbd_runtime_t:sock_file { getattr read write };
 allow mkinitcpio_t systemd_userdbd_t:unix_stream_socket connectto;
