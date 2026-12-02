@@ -28,6 +28,7 @@ permissive mkinitcpio_tmp_t;
 allow mkinitcpio_t self:fifo_file manage_fifo_file_perms;
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
 allow mkinitcpio_t self:process { getsched setfscreate };
+allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
 
 miscfiles_read_localization(mkinitcpio_t)
 
@@ -69,8 +70,6 @@ optional_policy(`
 kernel_read_kernel_sysctls(mkinitcpio_t)
 kernel_read_vm_overcommit_sysctl(mkinitcpio_t)
 
-init_unix_stream_socket_connectto(mkinitcpio_t)
-
 # Give full control over the EFI partition, which, because it must be a FAT
 # filesystem, will be labelled dosfs_t at runtime
 fs_manage_dos_dirs(mkinitcpio_t)
@@ -84,6 +83,8 @@ seutil_read_file_contexts(mkinitcpio_t)
 
 # 'find' needs this for some reason (FIXME: is this necessary)?
 fs_getattr_tmpfs(mkinitcpio_t)
+
+systemd_stream_connect_userdb(mkinitcpio_t)
 
 optional_policy(`
 	gen_require(`
@@ -126,14 +127,3 @@ optional_policy(`
 
 	mkinitcpio_run(staff_t, staff_r)
 ')
-
-require {
-	type systemd_userdbd_t;
-	type systemd_userdbd_runtime_t;
-	type mkinitcpio_t;
-}
-
-#============= mkinitcpio_t ==============
-allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
-allow mkinitcpio_t systemd_userdbd_runtime_t:sock_file { getattr read write };
-allow mkinitcpio_t systemd_userdbd_t:unix_stream_socket connectto;
