@@ -37,6 +37,7 @@ files_tmp_filetrans(mkinitcpio_t, mkinitcpio_tmp_t, { dir file lnk_file })
 
 fs_getattr_tmpfs(mkinitcpio_t)
 fs_associate_tmpfs(mkinitcpio_tmp_t)
+# Are these necessary, or are they just a side-effect of sysfs being searched?
 fs_search_cgroup_dirs(mkinitcpio_t)
 fs_read_cgroup_files(mkinitcpio_t)
 
@@ -171,8 +172,11 @@ require {
 #============= mkinitcpio_t ==============
 allow mkinitcpio_t default_context_t:dir search;
 allow mkinitcpio_t etc_t:lnk_file { setattr unlink };
+# Not necessary
 allow mkinitcpio_t file_context_t:dir search;
+# Not necessary
 allow mkinitcpio_t file_context_t:file { getattr map open read };
+# Not necessary
 allow mkinitcpio_t httpd_modules_t:dir getattr;
 allow mkinitcpio_t init_exec_t:file { execute getattr map open read };
 allow mkinitcpio_t init_runtime_t:dir search;
