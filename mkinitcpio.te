@@ -64,6 +64,11 @@ optional_policy(`
 	allow mkinitcpio_t modules_object_t:file map;
 ')
 
+kernel_read_kernel_sysctls(mkinitcpio_t)
+kernel_read_vm_overcommit_sysctl(mkinitcpio_t)
+
+init_unix_stream_socket_connectto(mkinitcpio_t)
+
 # Give full control over the EFI partition, which, because it must be a FAT
 # filesystem, will be labelled dosfs_t at runtime
 fs_manage_dos_dirs(mkinitcpio_t)
@@ -124,10 +129,6 @@ require {
 	type systemd_userdbd_t;
 	type systemd_userdbd_runtime_t;
 	type mkinitcpio_t;
-	type init_t;
-	type sysctl_vm_t;
-	type sysctl_vm_overcommit_t;
-	type sysctl_kernel_t;
 	class file { execute execute_no_trans map open read };
 	class capability { dac_read_search sys_chroot };
 	class process { getsched setfscreate };
@@ -139,13 +140,8 @@ require {
 }
 
 #============= mkinitcpio_t ==============
-allow mkinitcpio_t init_t:unix_stream_socket connectto;
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
 allow mkinitcpio_t self:process { getsched setfscreate };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
-allow mkinitcpio_t sysctl_kernel_t:dir search;
-allow mkinitcpio_t sysctl_kernel_t:file { open read };
-allow mkinitcpio_t sysctl_vm_overcommit_t:file { open read };
-allow mkinitcpio_t sysctl_vm_t:dir search;
 allow mkinitcpio_t systemd_userdbd_runtime_t:sock_file { getattr read write };
 allow mkinitcpio_t systemd_userdbd_t:unix_stream_socket connectto;
