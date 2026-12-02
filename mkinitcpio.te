@@ -25,6 +25,10 @@ permissive mkinitcpio_tmp_t;
 # mkinitcpio local policy
 #
 
+allow mkinitcpio_t self:fifo_file manage_fifo_file_perms;
+
+miscfiles_read_localization(mkinitcpio_t)
+
 # mkinitcpio needs essentially arbitrary read access, since anything can be
 # added to the FILES array. Grant read access to all non-security files
 files_read_non_security_files(mkinitcpio_t)
@@ -52,6 +56,13 @@ fs_manage_dos_dirs(mkinitcpio_t)
 fs_manage_dos_files(mkinitcpio_t)
 # FIXME: Is map necessary?
 # fs_mmap_read_dos_files(mkinitcpio_t)
+
+# 'install' needs this for some reason, probably to give installed file
+# correct context
+seutil_read_file_contexts(mkinitcpio_t)
+
+# 'find' needs this for some reason (FIXME: is this necessary)?
+fs_getattr_tmpfs(mkinitcpio_t)
 
 optional_policy(`
 	gen_require(`
@@ -101,7 +112,6 @@ require {
 	type user_home_t;
 	type modules_conf_t;
 	type init_exec_t;
-	type tmpfs_t;
 	type systemd_tmpfiles_exec_t;
 	type systemd_generator_exec_t;
 	type systemd_userdbd_runtime_t;
@@ -117,7 +127,6 @@ require {
 	type sulogin_exec_t;
 	type lib_t;
 	type fsadm_exec_t;
-	type locale_t;
 	type systemd_unit_t;
 	type mkinitcpio_exec_t;
 	type syslogd_exec_t;
@@ -127,7 +136,6 @@ require {
 	type systemd_modules_load_exec_t;
 	type lvm_exec_t;
 	type systemd_passwd_agent_exec_t;
-	type file_context_t;
 	type sysfs_t;
 	type systemd_sysctl_exec_t;
 	type udev_exec_t;
@@ -136,7 +144,6 @@ require {
 	class file { execute execute_no_trans map open read };
 	class dir { read search };
 	class capability { dac_read_search sys_chroot };
-	class fifo_file { getattr ioctl open read write };
 	class process { getsched setfscreate };
 	class unix_dgram_socket { create getattr read setattr write };
 	class sock_file { getattr read write };
@@ -146,7 +153,6 @@ require {
 
 #============= mkinitcpio_t ==============
 allow mkinitcpio_t dosfs_t:file map;
-allow mkinitcpio_t file_context_t:file map;
 allow mkinitcpio_t fsadm_exec_t:file { execute map };
 allow mkinitcpio_t init_exec_t:file { execute map };
 allow mkinitcpio_t init_t:unix_stream_socket connectto;
@@ -154,8 +160,6 @@ allow mkinitcpio_t ld_so_t:file execute_no_trans;
 allow mkinitcpio_t ldconfig_exec_t:file { execute execute_no_trans map };
 allow mkinitcpio_t lib_t:file execute_no_trans;
 allow mkinitcpio_t loadkeys_exec_t:file { execute map };
-allow mkinitcpio_t locale_t:dir read;
-allow mkinitcpio_t locale_t:file map;
 allow mkinitcpio_t lvm_exec_t:file { execute map };
 allow mkinitcpio_t mkinitcpio_exec_t:file execute_no_trans;
 allow mkinitcpio_t modules_conf_t:dir read;
@@ -164,7 +168,6 @@ allow mkinitcpio_t modules_object_t:dir read;
 allow mkinitcpio_t modules_object_t:file map;
 allow mkinitcpio_t mount_exec_t:file { execute map };
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
-allow mkinitcpio_t self:fifo_file { getattr ioctl open read write };
 allow mkinitcpio_t self:process { getsched setfscreate };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
 allow mkinitcpio_t sulogin_exec_t:file { execute map };
@@ -185,7 +188,6 @@ allow mkinitcpio_t systemd_unit_t:dir read;
 allow mkinitcpio_t systemd_userdbd_runtime_t:dir read;
 allow mkinitcpio_t systemd_userdbd_runtime_t:sock_file { getattr read write };
 allow mkinitcpio_t systemd_userdbd_t:unix_stream_socket connectto;
-allow mkinitcpio_t tmpfs_t:filesystem getattr;
 allow mkinitcpio_t udev_exec_t:file { execute map };
 allow mkinitcpio_t user_home_t:dir read;
 allow mkinitcpio_t usr_t:dir read;
