@@ -37,6 +37,8 @@ files_tmp_filetrans(mkinitcpio_t, mkinitcpio_tmp_t, { dir file lnk_file })
 
 fs_getattr_tmpfs(mkinitcpio_t)
 fs_associate_tmpfs(mkinitcpio_tmp_t)
+fs_search_cgroup_dirs(mkinitcpio_t)
+fs_read_cgroup_files(mkinitcpio_t)
 
 mkinitcpio_manage_mkinitcpio_tmp_dirs(mkinitcpio_t)
 mkinitcpio_mmap_manage_mkinitcpio_tmp_files(mkinitcpio_t)
@@ -44,6 +46,10 @@ mkinitcpio_manage_mkinitcpio_tmp_symlinks(mkinitcpio_t)
 
 corecmd_exec_bin(mkinitcpio_t)
 corecmd_exec_shell(mkinitcpio_t)
+
+files_map_etc_files(mkinitcpio_t)
+
+miscfiles_read_generic_certs(mkinitcpio_t)
 
 modutils_exec(mkinitcpio_t)
 
@@ -137,7 +143,6 @@ require {
 	type systemd_tmpfiles_exec_t;
 	type ldconfig_exec_t;
 	type proc_t;
-	type cert_t;
 	type modules_object_t;
 	type systemd_sysctl_exec_t;
 	type power_unit_t;
@@ -149,7 +154,6 @@ require {
 	type file_context_t;
 	type sysctl_kernel_t;
 	type xdg_data_t;
-	type cgroup_t;
 	type syslogd_unit_t;
 	type systemd_userdbd_t;
 	type selinux_config_t;
@@ -165,12 +169,7 @@ require {
 }
 
 #============= mkinitcpio_t ==============
-allow mkinitcpio_t cert_t:dir search;
-allow mkinitcpio_t cert_t:file { getattr open read };
-allow mkinitcpio_t cgroup_t:dir search;
-allow mkinitcpio_t cgroup_t:file { getattr open read };
 allow mkinitcpio_t default_context_t:dir search;
-allow mkinitcpio_t etc_t:file map;
 allow mkinitcpio_t etc_t:lnk_file { setattr unlink };
 allow mkinitcpio_t file_context_t:dir search;
 allow mkinitcpio_t file_context_t:file { getattr map open read };
