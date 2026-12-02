@@ -37,9 +37,8 @@ files_list_non_security(mkinitcpio_t)
 # Allow mkinitcpio to be run by a user from the command line
 userdom_use_user_terminals(mkinitcpio_t)
 
-# Execute normal commands and bash
-corecmd_exec_bin(mkinitcpio_t)
-corecmd_exec_shell(mkinitcpio_t)
+# Run bash and other commands, and run ldd on included binaries
+corecmd_exec_all_executables(mkinitcpio_t)
 
 # Manage temporary files mkinitcpio creates in /tmp
 files_tmp_filetrans(mkinitcpio_t, mkinitcpio_tmp_t, { dir file lnk_file })
@@ -109,34 +108,14 @@ optional_policy(`
 
 require {
 	type systemd_userdbd_t;
-	type usr_t;
-	type user_home_t;
-	type init_exec_t;
-	type systemd_tmpfiles_exec_t;
-	type systemd_generator_exec_t;
 	type systemd_userdbd_runtime_t;
 	type mkinitcpio_t;
-	type dosfs_t;
 	type init_t;
-	type ldconfig_exec_t;
 	type sysctl_vm_t;
 	type modules_dep_t;
-	type loadkeys_exec_t;
-	type mount_exec_t;
-	type systemd_pcrphase_exec_t;
-	type sulogin_exec_t;
 	type lib_t;
-	type fsadm_exec_t;
-	type mkinitcpio_exec_t;
-	type syslogd_exec_t;
 	type modules_object_t;
 	type ld_so_t;
-	type systemd_journalctl_exec_t;
-	type systemd_modules_load_exec_t;
-	type lvm_exec_t;
-	type systemd_passwd_agent_exec_t;
-	type systemd_sysctl_exec_t;
-	type udev_exec_t;
 	type sysctl_vm_overcommit_t;
 	type sysctl_kernel_t;
 	class file { execute execute_no_trans map open read };
@@ -150,35 +129,17 @@ require {
 }
 
 #============= mkinitcpio_t ==============
-allow mkinitcpio_t dosfs_t:file map;
-allow mkinitcpio_t fsadm_exec_t:file { execute map };
-allow mkinitcpio_t init_exec_t:file { execute map };
 allow mkinitcpio_t init_t:unix_stream_socket connectto;
 allow mkinitcpio_t ld_so_t:file execute_no_trans;
-allow mkinitcpio_t ldconfig_exec_t:file { execute execute_no_trans map };
 allow mkinitcpio_t lib_t:file execute_no_trans;
-allow mkinitcpio_t loadkeys_exec_t:file { execute map };
-allow mkinitcpio_t lvm_exec_t:file { execute map };
-allow mkinitcpio_t mkinitcpio_exec_t:file execute_no_trans;
 allow mkinitcpio_t modules_dep_t:file map;
 allow mkinitcpio_t modules_object_t:file map;
-allow mkinitcpio_t mount_exec_t:file { execute map };
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
 allow mkinitcpio_t self:process { getsched setfscreate };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
-allow mkinitcpio_t sulogin_exec_t:file { execute map };
 allow mkinitcpio_t sysctl_kernel_t:dir search;
 allow mkinitcpio_t sysctl_kernel_t:file { open read };
 allow mkinitcpio_t sysctl_vm_overcommit_t:file { open read };
 allow mkinitcpio_t sysctl_vm_t:dir search;
-allow mkinitcpio_t syslogd_exec_t:file { execute map };
-allow mkinitcpio_t systemd_generator_exec_t:file { execute map };
-allow mkinitcpio_t systemd_journalctl_exec_t:file { execute map };
-allow mkinitcpio_t systemd_modules_load_exec_t:file { execute map };
-allow mkinitcpio_t systemd_passwd_agent_exec_t:file { execute map };
-allow mkinitcpio_t systemd_pcrphase_exec_t:file { execute map };
-allow mkinitcpio_t systemd_sysctl_exec_t:file { execute map };
-allow mkinitcpio_t systemd_tmpfiles_exec_t:file { execute map };
 allow mkinitcpio_t systemd_userdbd_runtime_t:sock_file { getattr read write };
 allow mkinitcpio_t systemd_userdbd_t:unix_stream_socket connectto;
-allow mkinitcpio_t udev_exec_t:file { execute map };
