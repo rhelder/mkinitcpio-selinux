@@ -26,7 +26,7 @@ permissive mkinitcpio_tmp_t;
 #
 
 allow mkinitcpio_t self:fifo_file manage_fifo_file_perms;
-allow mkinitcpio_t self:capability { dac_read_search sys_chroot };
+allow mkinitcpio_t self:capability { dac_read_search sys_chroot chown fowner fsetid };
 allow mkinitcpio_t self:process { getsched setfscreate };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
 
