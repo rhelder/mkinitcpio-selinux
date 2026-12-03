@@ -51,6 +51,7 @@ files_tmp_filetrans(mkinitcpio_t, mkinitcpio_tmp_t, { dir file lnk_file })
 mkinitcpio_manage_mkinitcpio_tmp_dirs(mkinitcpio_t)
 mkinitcpio_mmap_manage_mkinitcpio_tmp_files(mkinitcpio_t)
 mkinitcpio_manage_mkinitcpio_tmp_symlinks(mkinitcpio_t)
+mkinitcpio_relabelfrom_mkinitcpio_tmp_symlinks(mkinitcpio_t)
 
 # Execute kmod (without transitioning, because kmod_t does not have
 # permissions to manage mkinitcpio's temporary files) to resolve dependencies

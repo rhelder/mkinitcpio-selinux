@@ -149,3 +149,22 @@ interface(`mkinitcpio_manage_mkinitcpio_tmp_symlinks',`
 
 	manage_lnk_files_pattern($1, mkinitcpio_tmp_t, mkinitcpio_tmp_t)
 ')
+
+
+########################################
+## <summary>
+##	Relabelfrom mkinitcpio temporary files.
+## </summary>
+## <param name="domain">
+##	<summary>
+##	Domain allowed access.
+##	</summary>
+## </param>
+#
+interface(`mkinitcpio_relabelfrom_mkinitcpio_tmp_symlinks',`
+	gen_require(`
+		type mkinitcpio_tmp_t;
+	')
+
+	allow $1 mkinitcpio_tmp_t:lnk_file relabelfrom_lnk_file_perms;
+')
