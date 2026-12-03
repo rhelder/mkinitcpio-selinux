@@ -96,8 +96,7 @@ optional_policy(`
 
 	# Attempts to create and relabel are not allowed, possibly because the
 	# source user and the target user are different
-	# FIXME: can we remove redundant create?
-	dontaudit mkinitcpio_t etc_t:lnk_file { create relabelfrom relabelto };
+	dontaudit mkinitcpio_t etc_t:lnk_file { relabelfrom relabelto };
 ')
 
 
