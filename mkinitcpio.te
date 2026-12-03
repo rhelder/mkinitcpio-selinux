@@ -23,28 +23,28 @@ role mkinitcpio_roles types { mkinitcpio_t mkinitcpio_tmp_t };
 #
 
 allow mkinitcpio_t self:fifo_file manage_fifo_file_perms;
+allow mkinitcpio_t self:process { getsched signal };
 # dac_read_search is necessary for find to restore initial working directory.
 # chown, fowner, and fsetid are necessary for cp to preserve attributes.
 # sys_chroot is required by ldconfig -r
 allow mkinitcpio_t self:capability { dac_read_search chown fowner fsetid sys_chroot };
-allow mkinitcpio_t self:process { getsched signal };
+# Required by getent
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
 
-miscfiles_read_localization(mkinitcpio_t)
-
-# mkinitcpio needs essentially arbitrary read access, since anything can be
-# added to the FILES array. Grant read access to all non-security files
-files_read_non_security_files(mkinitcpio_t)
-files_list_non_security(mkinitcpio_t)
 
 # Allow mkinitcpio to be run by a user from the command line
 userdom_use_user_terminals(mkinitcpio_t)
 
 # Run bash and other commands, and run ldd on included binaries
 corecmd_exec_all_executables(mkinitcpio_t)
-
 libs_exec_ld_so(mkinitcpio_t)
 libs_exec_lib_files(mkinitcpio_t)
+
+# mkinitcpio needs essentially arbitrary read access, since anything can be
+# added to the FILES array. Grant read access to all non-security files
+files_read_non_security_files(mkinitcpio_t)
+files_list_non_security(mkinitcpio_t)
+miscfiles_read_localization(mkinitcpio_t)
 
 # Manage temporary files mkinitcpio creates in /tmp
 files_tmp_filetrans(mkinitcpio_t, mkinitcpio_tmp_t, { dir file lnk_file })
@@ -72,18 +72,18 @@ kernel_read_kernel_sysctls(mkinitcpio_t)
 kernel_read_vm_overcommit_sysctl(mkinitcpio_t)
 
 # Give full control over the EFI partition, which, because it must be a FAT
-# filesystem, will be labelled dosfs_t at runtime
+# filesystem, will be dynamically labelled dosfs_t by a genfscon rule
 fs_manage_dos_dirs(mkinitcpio_t)
 fs_manage_dos_files(mkinitcpio_t)
 # Required by systemd-sbsign
 fs_mmap_read_dos_files(mkinitcpio_t)
 
+# bsdtar needs to stat the build root
+fs_getattr_tmpfs(mkinitcpio_t)
+
 # install needs this for some reason, probably to give installed file
 # correct context
 seutil_read_file_contexts(mkinitcpio_t)
-
-# bsdtar needs to stat the build root
-fs_getattr_tmpfs(mkinitcpio_t)
 
 # Required by getent
 systemd_stream_connect_userdb(mkinitcpio_t)
