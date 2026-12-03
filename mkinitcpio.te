@@ -6,6 +6,7 @@ policy_module(mkinitcpio, 1.0.0)
 #
 
 attribute_role mkinitcpio_roles;
+# FIXME: do we need to system_r to have this attribute?
 roleattribute system_r mkinitcpio_roles;
 
 type mkinitcpio_t;
@@ -23,6 +24,7 @@ role mkinitcpio_roles types { mkinitcpio_t mkinitcpio_tmp_t };
 #
 
 allow mkinitcpio_t self:fifo_file manage_fifo_file_perms;
+# FIXME: are these necessary?
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot chown fowner fsetid };
 allow mkinitcpio_t self:process { getsched setfscreate };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
@@ -96,6 +98,7 @@ optional_policy(`
 
 	# Attempts to create and relabel are not allowed, possibly because the
 	# source user and the target user are different
+	# FIXME: can we remove redundant 'create'?
 	dontaudit mkinitcpio_t etc_t:lnk_file { create relabelfrom relabelto };
 ')
 
