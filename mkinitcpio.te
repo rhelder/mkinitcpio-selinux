@@ -23,7 +23,6 @@ role mkinitcpio_roles types { mkinitcpio_t mkinitcpio_tmp_t };
 #
 
 allow mkinitcpio_t self:fifo_file manage_fifo_file_perms;
-# FIXME: are these necessary?
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot chown fowner fsetid };
 allow mkinitcpio_t self:process { getsched signal };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
@@ -80,7 +79,7 @@ fs_mmap_read_dos_files(mkinitcpio_t)
 # correct context
 seutil_read_file_contexts(mkinitcpio_t)
 
-# 'find' needs this for some reason (FIXME: is this necessary)?
+# bsdtar needs to stat the build root
 fs_getattr_tmpfs(mkinitcpio_t)
 
 # Required by 'getent'
