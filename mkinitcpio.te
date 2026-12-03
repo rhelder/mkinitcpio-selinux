@@ -120,12 +120,3 @@ optional_policy(`
 
 	mkinitcpio_run(sysadm_t, sysadm_r)
 ')
-
-optional_policy(`
-	gen_require(`
-		type staff_t;
-		role staff_r;
-	')
-
-	mkinitcpio_run(staff_t, staff_r)
-')
