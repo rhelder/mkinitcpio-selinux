@@ -94,9 +94,9 @@ optional_policy(`
 	# root, and delete it when cleaning up the build root
 	allow mkinitcpio_t etc_t:lnk_file { create setattr unlink };
 
-	# Attempts to create and relabel are not allowed, possibly because the
+	# Some attempts to relabel are not allowed, possibly because the
 	# source user and the target user are different
-	dontaudit mkinitcpio_t etc_t:lnk_file { relabelfrom relabelto };
+	dontaudit mkinitcpio_t etc_t:lnk_file relabelto;
 ')
 
 
