@@ -23,6 +23,8 @@ role mkinitcpio_roles types { mkinitcpio_t mkinitcpio_tmp_t };
 #
 
 allow mkinitcpio_t self:fifo_file manage_fifo_file_perms;
+# dac_read_search is necessary for find to restore working directory. chown,
+# fowner, and fsetid are necessary for cp to preserve attributes
 allow mkinitcpio_t self:capability { dac_read_search sys_chroot chown fowner fsetid };
 allow mkinitcpio_t self:process { getsched signal };
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
@@ -51,7 +53,7 @@ mkinitcpio_manage_mkinitcpio_tmp_symlinks(mkinitcpio_t)
 mkinitcpio_relabelfrom_mkinitcpio_tmp_symlinks(mkinitcpio_t)
 
 # Execute kmod (without transitioning, because kmod_t does not have
-# permissions to manage mkinitcpio's temporary files) to resolve dependencies
+# permissions to manage user temmporary files) to resolve dependencies
 modutils_exec(mkinitcpio_t)
 
 # Additional permissions needed by modprobe
@@ -75,14 +77,14 @@ fs_manage_dos_files(mkinitcpio_t)
 # Required by systemd-sbsign
 fs_mmap_read_dos_files(mkinitcpio_t)
 
-# 'install' needs this for some reason, probably to give installed file
+# install needs this for some reason, probably to give installed file
 # correct context
 seutil_read_file_contexts(mkinitcpio_t)
 
 # bsdtar needs to stat the build root
 fs_getattr_tmpfs(mkinitcpio_t)
 
-# Required by 'getent'
+# Required by getent
 systemd_stream_connect_userdb(mkinitcpio_t)
 
 optional_policy(`
