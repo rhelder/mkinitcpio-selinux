@@ -85,6 +85,7 @@ seutil_read_file_contexts(mkinitcpio_t)
 # 'find' needs this for some reason (FIXME: is this necessary)?
 fs_getattr_tmpfs(mkinitcpio_t)
 
+# Required by 'getent'
 systemd_stream_connect_userdb(mkinitcpio_t)
 
 optional_policy(`
