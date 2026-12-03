@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: (c) 2026 Russell Wright Helder <rwh@russellhelder.net>
+#
+# SPDX-License-Identifier: GPL-2.0-only
+
+/usr/bin/mkinitcpio		--	gen_context(system_u:object_r:mkinitcpio_exec_t,s0)
