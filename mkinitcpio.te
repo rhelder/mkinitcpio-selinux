@@ -31,7 +31,6 @@ allow mkinitcpio_t self:capability { dac_read_search chown fowner fsetid sys_chr
 # Required by getent
 allow mkinitcpio_t self:unix_dgram_socket { create getattr read setattr write };
 
-
 # Allow mkinitcpio to be run by a user from the command line
 userdom_use_user_terminals(mkinitcpio_t)
 
@@ -109,7 +108,7 @@ optional_policy(`
 		role unconfined_r;
 	')
 
-	mkinitcpio_run(unconfined_t, unconfined_r)
+	mkinitcpio_role(unconfined_r, unconfined_t)
 ')
 
 optional_policy(`
@@ -118,5 +117,5 @@ optional_policy(`
 		role sysadm_r;
 	')
 
-	mkinitcpio_run(sysadm_t, sysadm_r)
+	mkinitcpio_role(sysadm_r, sysadm_t)
 ')
