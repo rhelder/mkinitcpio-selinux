@@ -17,9 +17,6 @@ files_type(mkinitcpio_tmp_t)
 
 role mkinitcpio_roles types { mkinitcpio_t mkinitcpio_tmp_t };
 
-permissive mkinitcpio_t;
-permissive mkinitcpio_tmp_t;
-
 ########################################
 #
 # mkinitcpio local policy
